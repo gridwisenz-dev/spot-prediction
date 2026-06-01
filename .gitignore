@@ -1,0 +1,47 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.so
+
+# Local environments
+.venv/
+venv/
+env/
+.env
+*.env
+
+# Large/raw data and generated artifacts
+Data/
+Historical/
+lightning_logs/
+models/
+outputs/
+outputs_*/
+outputs_probe/
+outputs_exp*/
+
+# Experiment outputs and trained model binaries are too large for source git.
+# Keep experiment source code in src/ and document how to regenerate artifacts.
+Experiments/
+!Experiments/ProductionPackage_GridwiseStack/
+Experiments/ProductionPackage_GridwiseStack/models/
+Experiments/ProductionPackage_GridwiseStack/reference_outputs/
+
+# Model/checkpoint binaries
+*.ckpt
+*.pkl
+*.joblib
+*.parquet
+*.feather
+*.h5
+*.pt
+*.pth
+
+# Local notebooks can include large embedded output; commit only curated notebooks explicitly.
+.ipynb_checkpoints/
+
+# Logs and caches
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
