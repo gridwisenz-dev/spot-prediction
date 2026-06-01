@@ -30,6 +30,32 @@ The current `ClearedOffers` schema does not include an offer-price column. The c
 
 ## Run
 
+## Data Storage
+
+Raw data is intentionally not stored in git. The repository expects data to be
+made available locally under `Data/`, but the source of truth should be S3.
+
+Suggested local setup:
+
+```bash
+cp .env.example .env
+# edit .env and set GRIDWISE_S3_DATA_URI and AWS_PROFILE
+
+aws s3 sync "$GRIDWISE_S3_DATA_URI" "$GRIDWISE_LOCAL_DATA_DIR"
+```
+
+The `.gitignore` excludes `Data/`, experiment outputs, model binaries, logs,
+and virtual environments so the repository remains source-code only. Developers
+should receive S3/IAM access separately from git access.
+
+Expected local folders after sync depend on the experiment, but commonly include:
+
+- `Data/FinalEnergyPrices`
+- `Data/NodalPricesandVolumes`
+- `Data/ClearedOffers`
+- `Data/Offers`
+- `Data/NetworkSupplyPoints`
+
 ```bash
 python3 -m src.train --node ABY0111
 python3 -m src.evaluate --node ABY0111
